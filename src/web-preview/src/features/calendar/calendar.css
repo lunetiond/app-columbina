@@ -1,0 +1,154 @@
+.month-grid {
+  position: relative;
+  width: 1300px;
+  height: 600px;
+}
+.month-cell {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+.month-cell:hover { transform: translateY(-4px); }
+.month-cell:active { transform: scale(0.92); }
+.month-fade { animation: monthIn 0.3s ease-out both; }
+@keyframes monthIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.month-cell .date-circle {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: var(--ink85);
+}
+.month-cell .date-circle.today {
+  border: 10px solid var(--ink85);
+}
+.month-cell .date-circle.has-agenda {
+  background: rgba(224, 149, 166, 0.85);
+  border: 8px solid var(--ink85);
+  animation: agendaPop 0.35s cubic-bezier(0.22, 1.5, 0.36, 1);
+}
+@keyframes agendaPop {
+  0% { transform: scale(0.55); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.month-picker-card {
+  width: 700px; height: 520px;
+  animation: pickerIn 0.28s cubic-bezier(0.22, 1.3, 0.36, 1) both;
+}
+.picker-overlay { animation: pickerFadeIn 0.2s ease-out both; }
+.picker-overlay.closing { animation: pickerFadeOut 0.18s ease-in both; }
+.picker-overlay.closing .month-picker-card { animation: pickerOut 0.18s ease-in both; }
+@keyframes pickerIn {
+  from { opacity: 0; transform: scale(0.9) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pickerOut {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to { opacity: 0; transform: scale(0.92) translateY(8px); }
+}
+@keyframes pickerFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pickerFadeOut { from { opacity: 1; } to { opacity: 0; } }
+.picker-month-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--ink85);
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 6px;
+}
+.picker-month-cell.selected { background: var(--accent-soft); }
+
+.schedule-row {
+  width: 1345px;
+  height: 134px;
+  position: relative;
+  flex: none;
+  cursor: pointer;
+  border-radius: 14px;
+  transition: background 0.2s ease-out;
+}
+.schedule-row.editing { background: rgba(255, 235, 242, 0.75); }
+.schedule-row .s-circle {
+  position: absolute;
+  left: 34px;
+  top: 10px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: rgba(224, 149, 166, 0.55);
+  border: 8px solid var(--ink85);
+}
+.schedule-row .s-date {
+  position: absolute;
+  left: 34px;
+  top: 43px;
+  width: 115px;
+  text-align: center;
+  font-size: 48px;
+  color: var(--ink90);
+}
+.schedule-row .s-triangle {
+  position: absolute;
+  left: 170px;
+  top: 55px;
+  width: 0;
+  height: 0;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+}
+.schedule-row .s-line {
+  position: absolute;
+  left: 217px;
+  top: 90px;
+  width: 1043px;
+  height: 2px;
+  background: var(--line);
+}
+.schedule-row .s-dash {
+  position: absolute;
+  left: 217px;
+  top: 58px;
+  font-size: 32px;
+  color: var(--ink85);
+}
+.schedule-row .s-text {
+  position: absolute;
+  left: 233px;
+  top: 50px;
+  width: 1027px;
+  font-size: 30px;
+  color: var(--ink85);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.schedule-row .s-editor {
+  position: absolute;
+  left: 233px;
+  top: 50px;
+  width: 1027px;
+  height: 40px;
+}
+.schedule-row .s-editor input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 30px;
+  color: var(--ink85);
+  caret-color: var(--ink);
+}

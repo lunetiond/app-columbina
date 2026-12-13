@@ -1,0 +1,12 @@
+App Columbina — lisensi penggunaan
+
+Perangkat lunak ini adalah aplikasi produktivitas personal yang disediakan
+apa adanya untuk penggunaan pribadi oleh pemiliknya.
+
+Tanpa jaminan dalam bentuk apa pun, tersurat maupun tersirat, termasuk namun
+tidak terbatas pada jaminan kelayakan untuk tujuan tertentu. Pemilik
+berhak mengubah, mengganti, atau mencabut lisensi ini kapan pun pada versi
+berikutnya tanpa mengubah skrip setup.
+
+Dengan memasang perangkat lunak ini, pengguna menyetujui penggunaan untuk
+keperluan pribadi sesuai ketentuan pada dokumen lisensi versi yang terpasang.
