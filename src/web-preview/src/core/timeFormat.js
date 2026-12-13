@@ -58,7 +58,6 @@ export function dayName(date) {
   return DAY_NAMES[date.getDay() === 0 ? 6 : date.getDay() - 1];
 }
 
-// indeks hari ala flutter: 0 = minggu ... 6 = sabtu (sesuai SMTWTFS)
 export function dayIndex(date) {
   return date.getDay();
 }

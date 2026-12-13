@@ -1,7 +1,3 @@
-; App Columbina — skrip Inno Setup 6 untuk setup Windows per pengguna.
-; Versi setup dibaca dari pubspec.yaml oleh build-installer.ps1 dan diteruskan
-; sebagai definisi AppVersion. AppId di bawah stabil dan tidak pernah berubah
-; antar versi agar pembaruan diperlakukan sebagai pemasangan yang sama.
 
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -11,12 +7,10 @@
 #define AppExeName "app_columbina.exe"
 
 [Setup]
-; identitas app yang stabil antar versi (jangan diganti setelah rilis pertama)
 AppId={{9E2F4C1A-7B3D-4E8A-A5C6-1D2B3F4A5B6C}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher={#AppName}
-; pemasangan per pengguna tanpa menuntut hak administrator
 DefaultDirName={localappdata}\Programs\App Columbina
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -30,7 +24,6 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 LicenseFile=LICENSE.txt
-; tutup aplikasi yang sedang berjalan saat pembaruan bila perlu
 CloseApplications=yes
 RestartApplications=no
 

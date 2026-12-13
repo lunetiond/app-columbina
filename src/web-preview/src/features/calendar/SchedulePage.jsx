@@ -52,7 +52,6 @@ function ScheduleRow({ date, isToday, agendaText, editing, onTap, onSubmit }) {
               if (e.key === 'Enter') onSubmit(value);
             }}
             onBlur={() => {
-              // klik keluar membatalkan edit tanpa menyimpan (penyimpanan hanya lewat enter)
             }}
             aria-label={`agenda for day ${date.getDate()}`}
           />
@@ -82,7 +81,6 @@ export default function SchedulePage({ focusDate, agendas, onSaveAgenda }) {
       const max = Math.max(0, days * ROW_HEIGHT - el.clientHeight);
       el.scrollTop = Math.min(target, max);
     }
-    // hanya saat halaman rincian dibuka
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -83,8 +83,6 @@ class AppShell extends ConsumerWidget {
               top: 174,
               child: BackButton(
                 onTap: () {
-                  // Leaving the alarm settings without saving discards the
-                  // draft. Going back from the time wheel keeps it intact.
                   if (nav.top == SubPage.alarmSettings) {
                     ref.read(alarmDraftProvider.notifier).discard();
                   }
@@ -105,10 +103,6 @@ class AppShell extends ConsumerWidget {
   }
 }
 
-/// In-app ringing notification with Snooze and Close actions, mirroring the
-/// system notification buttons. Close also stops the alarm sound and cancels
-/// pending snoozes through the scheduler. The banner animates in on ring and
-/// animates out (retained briefly) when the provider is cleared.
 class _AlarmRingingBanner extends ConsumerStatefulWidget {
   const _AlarmRingingBanner();
 
@@ -229,9 +223,6 @@ class _AlarmRingingBannerState extends ConsumerState<_AlarmRingingBanner> {
   }
 }
 
-/// Page transition keyed by route/sub-page: a short fade mixed with a thin
-/// vertical shift and a slightly smaller starting scale. Only transform and
-/// opacity are animated, so the transition stays light.
 class _AnimatedPage extends StatelessWidget {
   const _AnimatedPage({required this.pageKey, required this.child});
 

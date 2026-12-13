@@ -1,5 +1,3 @@
-// pengganti audioplayers flutter: elemen audio browser.
-// pemutaran hanya dilakukan setelah ada interaksi pengguna (kebijakan autoplay browser).
 
 const cache = {};
 

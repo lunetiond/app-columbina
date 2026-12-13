@@ -19,14 +19,10 @@ class Alarm {
   final bool soundOn;
   final bool snoozeOn;
 
-  /// Snooze delay in minutes (user picks 5, 10, 15, or 30).
   final int snoozeMinutes;
 
-  /// How many times snooze may ring again (user picks 1, 2, or 3).
   final int snoozeCount;
 
-  /// A saved alarm must repeat on at least one weekday. Drafts without any
-  /// day selected can never be saved (and therefore never ring).
   bool get isSavable => days.isNotEmpty;
 
   Alarm copyWith({

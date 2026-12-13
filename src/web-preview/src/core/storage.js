@@ -1,4 +1,3 @@
-// pengganti hive_flutter: localstorage browser.
 
 const read = (key, fallback) => {
   try {

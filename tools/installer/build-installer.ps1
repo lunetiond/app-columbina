@@ -1,13 +1,4 @@
 #Requires -Version 5.1
-<#
-.SYNOPSIS
-  Membangun App Columbina (Windows release) lalu mengompilasi setup Inno Setup.
-  Jalankan dari mana pun; skrip selalu bekerja relatif terhadap root project
-  (folder induk dari tools/installer) dan tidak memakai jalur mutlak mesin
-  pengguna akhir mana pun.
-.EXAMPLE
-  powershell -ExecutionPolicy Bypass -File tools\installer\build-installer.ps1
-#>
 $ErrorActionPreference = 'Stop'
 
 $InstallerDir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -39,9 +30,6 @@ try {
     flutter pub get
   }
 
-  # Pada build bersih, rule cmake_install Flutter mengharapkan folder
-  # build/native_assets/windows sudah ada; siapkan lebih dahulu agar
-  # build rilis tidak gagal pada langkah INSTALL.vcxproj.
   Invoke-Step 'Siapkan folder native_assets untuk CMake' {
     New-Item -ItemType Directory -Force -Path (Join-Path $ProjectRoot 'build\native_assets\windows') | Out-Null
   }

@@ -73,8 +73,6 @@ class AlarmSchedulerService {
       _checkSnoozes(alarm, now);
       if (!alarm.enabled) continue;
       final dayIndex = now.weekday % 7;
-      // An alarm only ever rings on a selected weekday. Alarms without any
-      // day (including legacy ones) never match.
       final dayMatch = alarm.days.contains(dayIndex);
       if (alarm.hour != now.hour || alarm.minute != now.minute || !dayMatch) {
         continue;
@@ -108,9 +106,6 @@ class AlarmSchedulerService {
     }
   }
 
-  /// Snooze button action (in-app banner and system notification): stops the
-  /// sound and schedules the next ring after the configured delay, up to the
-  /// configured number of repetitions. Returns false once the limit is hit.
   bool snoozeAlarm(Alarm alarm, {DateTime? at}) {
     AudioService.stopAlarm();
     final used = _snoozeUsed[alarm.id] ?? 0;
@@ -119,12 +114,9 @@ class AlarmSchedulerService {
     _snoozes[alarm.id] = [
       base.add(Duration(minutes: alarm.snoozeMinutes)),
     ];
-    // The used counter advances when the snoozed alarm actually rings again.
     return true;
   }
 
-  /// Close button action (in-app banner and system notification): stops the
-  /// sound and cancels every pending snooze for this alarm.
   void closeAlarm(String id) {
     _snoozes.remove(id);
     _snoozeUsed.remove(id);

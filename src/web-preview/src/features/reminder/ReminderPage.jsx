@@ -9,7 +9,7 @@ const DAY_LETTERS = 'SMTWTFS';
 function ReminderCard({ notify }) {
   const [durationSec, setDurationSec] = useState(0);
   const [remainingSec, setRemainingSec] = useState(0);
-  const [status, setStatus] = useState('idle'); // idle | running | paused
+  const [status, setStatus] = useState('idle');
   const [manual, setManual] = useState('');
   const [alarmRinging, setAlarmRinging] = useState(false);
   const [activePreset, setActivePreset] = useState(null);

@@ -306,7 +306,6 @@ void main() {
       now = DateTime(2026, 11, 14, 7, 15, 2);
       scheduler.checkNow();
       expect(scheduler.snoozeCount, 0);
-      // repetitions sudah habis: snooze manual berikutnya ditolak
       expect(scheduler.snoozeAlarm(alarm, at: now), isFalse);
     });
 

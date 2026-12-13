@@ -4,11 +4,8 @@ import './reminder.css';
 
 const ITEM_HEIGHT = 91;
 const LOOPS = 40;
-const PAD = 305; // top/bottom spacer so the centered item sits in the middle
+const PAD = 305;
 
-// One independently scrollable wheel column (hours or minutes). Scrolling
-// only changes this column's value; the centered entry is displayed largest
-// through transform scale + opacity, and tapping an entry scrolls it center.
 function WheelColumn({ count, initialValue, format, onChanged }) {
   const ref = useRef(null);
   const totalVirtual = count * LOOPS;
@@ -22,7 +19,6 @@ function WheelColumn({ count, initialValue, format, onChanged }) {
   useEffect(() => {
     const el = ref.current;
     if (el) el.scrollTop = scrollTopFor(el, initialIndex.current);
-    // only once, when the wheel page opens
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

@@ -39,7 +39,6 @@
 
 * {
   box-sizing: border-box; margin: 0; padding: 0;
-  /* block text selection/copy everywhere in the app, inputs included */
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -58,7 +57,6 @@ button, input { font-family: 'PressStart2P', monospace; }
 button { cursor: pointer; }
 img { user-select: none; -webkit-user-drag: none; }
 
-/* ---- kanvas utama (1920 x 1200, skala proporsional tanpa peregangan) ---- */
 .canvas-outer {
   width: 100vw;
   height: 100vh;
@@ -67,7 +65,6 @@ img { user-select: none; -webkit-user-drag: none; }
   overflow: hidden;
 }
 .canvas-scaler {
-  /* kotak layout tetap 1920 x 1200 (ruang desain penuh), lalu diskalakan dari tengah */
   width: 1920px;
   height: 1200px;
   position: absolute;
@@ -78,7 +75,6 @@ img { user-select: none; -webkit-user-drag: none; }
 }
 .canvas-inner { position: absolute; inset: 0; overflow: hidden; }
 
-/* ---- komponen piksel bersama ---- */
 .pixel-card {
   background: var(--surface);
   border: 8px solid var(--ink);
@@ -164,7 +160,6 @@ img { user-select: none; -webkit-user-drag: none; }
 .hamburger-lines span { display: block; height: 8px; background: var(--ink); border-radius: 4px; }
 .back-arrow { width: 64px; height: 64px; }
 
-/* sakelar piksel */
 .pixel-toggle {
   width: 95px; height: 45px; border-radius: 999px;
   border: 2px solid var(--ink85);
@@ -186,7 +181,6 @@ img { user-select: none; -webkit-user-drag: none; }
 .pixel-toggle:active .knob { scale: 1.12; }
 .pixel-toggle .knob { transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.12s ease-out; }
 
-/* bilah gulir kustom */
 .pixel-scroll {
   overflow-y: auto;
   overflow-x: hidden;
@@ -206,7 +200,6 @@ img { user-select: none; -webkit-user-drag: none; }
   min-height: 40px;
 }
 
-/* toast pemberitahuan di dalam halaman (pengganti local_notifier) */
 .toast {
   position: absolute;
   left: 50%;
@@ -229,7 +222,6 @@ img { user-select: none; -webkit-user-drag: none; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
 
-/* in-app alarm notification with snooze and close actions */
 .alarm-notification {
   position: absolute;
   left: 50%;
@@ -257,14 +249,12 @@ img { user-select: none; -webkit-user-drag: none; }
 .alarm-notification .an-sub { font-size: 16px; color: var(--ink55); margin-bottom: 18px; line-height: 1.5; }
 .alarm-notification .an-actions { display: flex; gap: 16px; justify-content: center; }
 
-/* transisi perpindahan halaman: fade + geser vertikal tipis + skala awal (transform/opacity saja) */
 .page-transition { animation: pageIn 0.38s cubic-bezier(0.22, 1.1, 0.36, 1) both; }
 @keyframes pageIn {
   from { opacity: 0; transform: translateY(16px) scale(0.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* hormati pengaturan reduced motion pengguna */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

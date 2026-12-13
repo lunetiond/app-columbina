@@ -34,8 +34,6 @@ const SIDEBAR_ITEMS = [
   { label: 'Calendar', icon: '/assets/icon/icon-calendar.png', route: 'calendar' },
 ];
 
-// legacy alarms persisted without any day can never ring; they are kept in the
-// list (visible to the user) but normalized to inactive on load.
 function normalizeAlarms(list) {
   if (!Array.isArray(list)) return [];
   return list.map((a) => {
@@ -67,13 +65,12 @@ function createDraft(now = new Date()) {
 export default function App() {
   const scale = useCanvasScale();
   const [route, setRoute] = useState('quest');
-  const [subPage, setSubPage] = useState(null); // alarmSettings | timeWheel | schedule
+  const [subPage, setSubPage] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [scheduleFocus, setScheduleFocus] = useState(null);
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
 
-  // quests, alarms and agendas live in localstorage (standing in for hive_flutter)
   const [quests, setQuests] = useState(() => storage.loadQuests());
   const [alarms, setAlarms] = useState(() => normalizeAlarms(storage.loadAlarms()));
   const [agendas, setAgendas] = useState(() => storage.loadAgendas());
@@ -88,7 +85,6 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 4500);
   }, []);
 
-  // ---- quest ----
   const addQuest = (title) => {
     const quest = { id: uid(), title, isDone: false, createdAt: Date.now() };
     setQuests((prev) => [quest, ...prev]);
@@ -97,10 +93,7 @@ export default function App() {
     setQuests((prev) => prev.map((q) => (q.id === id ? { ...q, isDone: true } : q)));
   const deleteQuest = (id) => setQuests((prev) => prev.filter((q) => q.id !== id));
 
-  // ---- alarm draft ----
-  // Drafts are never part of the saved alarms list and never reach localstorage,
-  // so the scheduler cannot see (or ring) them before SAVE. Back discards the draft.
-  const [draftState, setDraftState] = useState(null); // { data, isNew }
+  const [draftState, setDraftState] = useState(null);
 
   const draft = draftState?.data ?? null;
   const draftIsNew = draftState?.isNew ?? true;
@@ -150,15 +143,11 @@ export default function App() {
   const toggleAlarm = (id) =>
     setAlarms((prev) => prev.map((a) => (a.id === id ? { ...a, enabled: !a.enabled } : a)));
 
-  // Alarm scheduling (preview version): an alarm only rings while this browser
-  // tab stays open, and only when today is one of its selected days. Ringing
-  // shows an in-app notification with Snooze and Close actions; Close also
-  // stops the sound and cancels any pending snoozes for that alarm.
-  const [ringing, setRinging] = useState(null); // { alarmId, label, snoozeUsed, snoozeMax, snoozeMinutes }
+  const [ringing, setRinging] = useState(null);
   const [ringingClosing, setRingingClosing] = useState(false);
   const ringingTimer = useRef(null);
   const lastFiredRef = useRef('');
-  const snoozesRef = useRef([]); // { alarmId, at (timestamp ms), count, total, minutes }
+  const snoozesRef = useRef([]);
   const snoozeUsedRef = useRef({});
 
   const scheduleAutoSnoozes = (alarm, nowMs) => {
@@ -265,7 +254,6 @@ export default function App() {
     return () => clearInterval(id);
   }, [alarms]);
 
-  // ---- agenda ----
   const saveAgenda = (date, text) => {
     const key = keyForDate(date);
     const normalized = text.trim().slice(0, 40);
@@ -367,7 +355,6 @@ export default function App() {
             </div>
           )}
 
-          {/* sidebar */}
           <div
             className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`}
             onClick={() => setSidebarOpen(false)}
@@ -416,7 +403,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* in-page notification standing in for local_notifier */}
           <div
             className={`toast ${toast ? 'show' : ''}`}
             onClick={() => {
@@ -427,7 +413,6 @@ export default function App() {
             {toast}
           </div>
 
-          {/* ringing alarm notification with snooze / close actions */}
           {ringing && (
             <div className={`alarm-notification ${ringingClosing ? 'closing' : ''}`}>
               <div className="an-title">Alarm {ringing.label} is ringing</div>

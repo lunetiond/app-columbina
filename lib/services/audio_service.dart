@@ -108,7 +108,6 @@ abstract final class AudioService {
     }
   }
 
-  /// Stops every alarm sound that is currently playing (snooze/close actions).
   static Future<void> stopAlarm() async {
     if (_activeAlarms.isEmpty) return;
     final players = List<AudioPlayer>.from(_activeAlarms);

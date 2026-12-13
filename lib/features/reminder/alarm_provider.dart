@@ -8,13 +8,9 @@ class AlarmNotifier extends StateNotifier<List<Alarm>> {
 
   static List<Alarm> _load() => StorageService.alarms.values
       .map((map) => Alarm.fromMap(map))
-      // Legacy alarms stored without any weekday can never ring. They stay
-      // visible in the list, normalized to inactive when loaded.
       .map((alarm) => alarm.days.isEmpty ? alarm.copyWith(enabled: false) : alarm)
       .toList();
 
-  /// Builds a brand-new alarm draft. Nothing is written to hive and the saved
-  /// list is untouched until the draft is explicitly saved.
   Alarm create() {
     final now = DateTime.now();
     return Alarm(
@@ -24,8 +20,6 @@ class AlarmNotifier extends StateNotifier<List<Alarm>> {
     );
   }
 
-  /// Persists [alarm] into hive and the saved list. New alarms are appended;
-  /// existing alarms are replaced in place.
   void save(Alarm alarm, {required bool isNew}) {
     StorageService.alarms.put(alarm.id, alarm.toMap());
     state = isNew
@@ -63,9 +57,6 @@ class AlarmNotifier extends StateNotifier<List<Alarm>> {
   }
 }
 
-/// Holds the alarm currently being edited. The settings page and the time
-/// wheel only ever mutate this draft; the saved list (and hive) changes
-/// exclusively through an explicit save.
 class AlarmDraftNotifier extends StateNotifier<Alarm?> {
   AlarmDraftNotifier() : super(null);
 
@@ -109,6 +100,4 @@ final alarmDraftProvider =
 
 final alarmEditingProvider = StateProvider<String?>((ref) => null);
 
-/// The alarm currently ringing (for the in-app ringing banner with
-/// Snooze/Close actions). Set by the scheduler through its onRing callback.
 final alarmRingingProvider = StateProvider<Alarm?>((ref) => null);
